@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Beans — Coco Brew</title>
+  <meta name="description" content="Explore Coco Brew's specialty coffee menu, cold-pressed coconut brews, morning bakes, and small-batch whole bean bags.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="Coco Brew Home">
+        <img class="brand-logo" src="images/coco-brew-logo.svg" alt="Coco Brew Logo" width="40" height="40">
+        <span>Coco Brew</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-hamburger" aria-hidden="true">
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </label>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link is-active" href="catalog.html">Menu</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary nav-cta" href="contact.html#visit">Visit the Bar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <h1 class="display-h1">Menu &amp; Roastery Catalog</h1>
+        <p class="lead">
+          Filter by category below—every pour is brewed to order, and whole beans are roasted every Tuesday in 5 kg batches.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Pure-CSS Interactive Category Filter -->
+        <input type="radio" name="menu-cat" id="cat-all" class="filter-radio" checked>
+        <input type="radio" name="menu-cat" id="cat-coconut" class="filter-radio">
+        <input type="radio" name="menu-cat" id="cat-coffee" class="filter-radio">
+        <input type="radio" name="menu-cat" id="cat-pastry" class="filter-radio">
+        <input type="radio" name="menu-cat" id="cat-beans" class="filter-radio">
+
+        <div class="filter-bar" role="group" aria-label="Filter menu items by category">
+          <label for="cat-all" class="filter-pill">All Offerings</label>
+          <label for="cat-coconut" class="filter-pill">Coconut Brews</label>
+          <label for="cat-coffee" class="filter-pill">Classic Espresso &amp; Filter</label>
+          <label for="cat-pastry" class="filter-pill">Morning Bakes</label>
+          <label for="cat-beans" class="filter-pill">Whole Bean Bags</label>
+        </div>
+
+        <div class="card-grid-3 catalog-grid">
+          <article class="brew-card" data-cat="coconut coffee">
+            <div class="brew-card-media">
+              <img src="images/cold-brew-coconut.jpg" alt="Coconut Cloud Cold Brew" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Coconut Cloud Cold Brew</h2>
+                <span class="brew-price tabular">&#8377;290</span>
+              </div>
+              <p class="brew-notes">
+                18-hour washed Coorg cold brew topped with lightly salted first-press coconut cream.
+              </p>
+              <div class="brew-meta">
+                <span>Dairy-Free</span>
+                <span>350 ml Iced</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="brew-card" data-cat="coconut coffee">
+            <div class="brew-card-media">
+              <img src="images/hero-coco-brew.jpg" alt="Iced Pressed Coconut Latte" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Iced Pressed Coconut Latte</h2>
+                <span class="brew-price tabular">&#8377;310</span>
+              </div>
+              <p class="brew-notes">
+                Double ristretto pulled over house-pressed tender coconut milk and a hint of palm jaggery.
+              </p>
+              <div class="brew-meta">
+                <span>House Signature</span>
+                <span>300 ml Iced</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="brew-card" data-cat="coffee">
+            <div class="brew-card-media">
+              <img src="images/pour-over-craft.jpg" alt="Ethiopian Guji V60 Pour-Over" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Ratnagiri Estate V60</h2>
+                <span class="brew-price tabular">&#8377;320</span>
+              </div>
+              <p class="brew-notes">
+                Washed Chikmagalur estate beans brewed by hand. Jasmine aroma, bright citrus, and clean honey finish.
+              </p>
+              <div class="brew-meta">
+                <span>Single Origin</span>
+                <span>280 ml Hot</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="brew-card" data-cat="pastry">
+            <div class="brew-card-media">
+              <img src="images/pastry-pairings.jpg" alt="Toasted Coconut Cardamom Bun" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Coconut Cardamom Brioche</h2>
+                <span class="brew-price tabular">&#8377;220</span>
+              </div>
+              <p class="brew-notes">
+                Laminated brioche knotted with green cardamom, toasted coconut flakes, and raw cane glaze.
+              </p>
+              <div class="brew-meta">
+                <span>Baked 7:00 AM</span>
+                <span>110 g</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="brew-card" data-cat="beans">
+            <div class="brew-card-media">
+              <img src="images/coffee-beans-roast.jpg" alt="Coco Roast House Espresso Whole Beans" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Coastal Roast Espresso</h2>
+                <span class="brew-price tabular">&#8377;680</span>
+              </div>
+              <p class="brew-notes">
+                Medium-dark Chikmagalur estate blend developed for milk and coconut pairings. Dark cacao &amp; caramel.
+              </p>
+              <div class="brew-meta">
+                <span>Whole Bean</span>
+                <span>250 g Bag</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="brew-card" data-cat="coffee coconut">
+            <div class="brew-card-media">
+              <img src="images/cafe-interior.jpg" alt="Espresso Tonic with Coconut Water" width="600" height="450">
+            </div>
+            <div class="brew-card-body">
+              <div class="brew-card-top">
+                <h2 class="display-h3">Tender Coconut Espresso Tonic</h2>
+                <span class="brew-price tabular">&#8377;280</span>
+              </div>
+              <p class="brew-notes">
+                Chilled tender coconut water layered with bright Kenyan espresso and a twist of kaffir lime peel.
+              </p>
+              <div class="brew-meta">
+                <span>Refreshing</span>
+                <span>300 ml Iced</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="images/coco-brew-logo.svg" alt="Coco Brew Logo" width="40" height="40">
+            <span>Coco Brew</span>
+          </a>
+          <p class="footer-desc">
+            Coastal-craft specialty coffee bar and micro-roastery pairing single-origin beans with fresh-pressed coconut.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalog.html">Menu &amp; Beans</a></li>
+            <li><a href="services.html">Services &amp; Catering</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Visit &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Hours</h3>
+          <ul class="footer-list">
+            <li class="tabular">Mon – Fri: 7:30 AM – 10:00 PM</li>
+            <li class="tabular">Sat – Sun: 8:00 AM – 11:00 PM</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-list">
+            <li>24, Ashok Marg, C-Scheme, Jaipur</li>
+            <li><a href="mailto:hello@cocobrew.in">hello@cocobrew.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Coco Brew Roastery. Crafted with pure HTML5 &amp; CSS3.</span>
+        <span>All photography bespoke for Coco Brew.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Impeccable
+.impeccable/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Build files
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
