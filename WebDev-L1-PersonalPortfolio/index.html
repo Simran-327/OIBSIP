@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Allen — Wildlife Photographer &amp; Visual Storyteller</title>
+  <meta name="description" content="Wildlife photography portfolio of David Allen. Capturing the untamed beauty of the natural world." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23172B24'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23A6B49A' stroke-width='1.5'/%3E%3Cpath d='M16 7v4M25 16h-4M16 25v-4M7 16h4' stroke='%23F4F1E9' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23A6B49A'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Circular Camera Lens & Real Mechanical Shutter Intro -->
+  <div id="camera-intro" class="camera-intro" role="region" aria-label="Camera lens capture intro">
+    <div class="lens-barrel">
+      <div class="lens-ring-outer" aria-hidden="true"></div>
+      <div class="lens-ring-knurl" aria-hidden="true"></div>
+
+      <div class="cam-frame">
+        <img id="cam-photo" src="Images/WhatsApp Image 2026-12-09 at 8.29.31 PM (6).jpeg" alt="Wildlife seen through camera lens" />
+        <div class="cam-glass-glint" aria-hidden="true"></div>
+        <div class="cam-flash" id="cam-flash" aria-hidden="true"></div>
+
+        <!-- Real 8-Blade Mechanical Camera Shutter -->
+        <svg class="shutter-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <g class="shutter-blades">
+            <path class="shutter-blade" style="--r: 0deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 45deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 90deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 135deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 180deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 225deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 270deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+            <path class="shutter-blade" style="--r: 315deg" d="M100,-20 L215,-20 L145,105 L75,65 Z" />
+          </g>
+        </svg>
+
+        <div class="cam-focus-box" id="cam-focus-box" aria-hidden="true">
+          <span class="cam-focus-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cam-guide" aria-live="polite">
+      <p id="cam-guide-text" class="cam-guide-text">Click anywhere on the lens to capture &middot; <span id="cam-guide-count">1 of 4</span></p>
+      <div class="cam-progress" aria-hidden="true">
+        <div id="cam-progress-fill" class="cam-progress-fill"></div>
+      </div>
+    </div>
+
+    <button type="button" id="cam-skip" class="cam-skip">Enter Portfolio &rarr;</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="David Allen Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 10V6.5C5 5.67 5.67 5 6.5 5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M22 5H25.5C26.33 5 27 5.67 27 6.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M27 22V25.5C27 26.33 26.33 27 25.5 27H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M10 27H6.5C5.67 27 5 26.33 5 25.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="16" cy="16" r="5.25" stroke="#A6B49A" stroke-width="1.5" />
+          <circle cx="16" cy="16" r="1.6" fill="#A6B49A" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">David Allen</span>
+          <span class="brand-sub">Field Photography</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#skills">Skills</a>
+        <a href="#expeditions">Expeditions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="river-audio-btn" class="audio-btn is-muted" aria-pressed="false" title="Play or mute river flowing ambience">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="audio-wave" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="audio-wave" />
+          </svg>
+          <span class="audio-label">Muted</span>
+        </button>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#skills">Skills</a>
+    <a href="#expeditions">Expeditions</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section (Home) -->
+    <section id="home" class="hero">
+      <div class="hero-media">
+        <img
+          src="Images/WhatsApp Image 2026-12-09 at 8.39.01 PM.jpeg"
+          alt="A wild leopard stretching along an acacia tree branch in natural golden light"
+          class="hero-photo"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title">David Allen</h1>
+          <p class="hero-label">Wildlife Photographer &amp; Visual Storyteller</p>
+          <p class="hero-subtitle">Capturing the Untamed Beauty of the Natural World.</p>
+          <p class="hero-intro">
+            Documenting wild species in their natural habitats with patience, quiet respect, and an enduring commitment to visual storytelling.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn--primary">Discover My Story</a>
+            <a href="#contact" class="hero-link">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section (Warm Off-White) -->
+    <section id="about" class="section section--light about-section">
+      <div class="container about-grid reveal">
+        <div class="about-media">
+          <img
+            src="Images/hero-david-allen.jpg"
+            alt="David Allen crouching on a mossy riverbank with a telephoto lens photographing a grizzly bear across the misty water"
+            loading="lazy"
+          />
+        </div>
+        <div class="about-content">
+          <h2>About Me</h2>
+          <p class="about-text">
+            I'm David Allen, a wildlife photographer driven by a passion for exploring the natural world and documenting its extraordinary inhabitants. Through my lens, I aim to capture the raw beauty, behaviour, and untold stories of wildlife while encouraging a deeper appreciation for the natural environment.
+          </p>
+          <p class="about-secondary">
+            Every expedition begins hours before dawn, reading wind direction and animal tracks so that each frame reflects quiet coexistence rather than intrusion.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Wildlife Photography Gallery (Charcoal) -->
+    <section id="gallery" class="section section--charcoal gallery-section" aria-label="Wildlife Photography Gallery">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <h2>From the Field</h2>
+            <p class="section-lead section-lead--light">Twenty-six wild encounters captured in natural light. Click any frame to open the camera viewfinder.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter photographs by habitat">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (26)</button>
+            <button type="button" class="filter-btn" data-filter="mammals" role="tab" aria-selected="false">Mammals (15)</button>
+            <button type="button" class="filter-btn" data-filter="birds" role="tab" aria-selected="false">Birds (3)</button>
+            <button type="button" class="filter-btn" data-filter="macro" role="tab" aria-selected="false">Reptiles &amp; Macro (8)</button>
+          </div>
+        </div>
+
+        <div id="photo-grid" class="photo-grid" aria-live="polite">
+          <!-- Populated cleanly via script.js with camera-capture animations -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Warm Off-White) -->
+    <section id="skills" class="section section--light skills-section">
+      <div class="container reveal">
+        <div class="section-head section-head--compact">
+          <h2>Skills</h2>
+          <p class="section-lead">Fieldcraft, natural-light technique, and post-production discipline refined across years in the wild.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span class="skill-name">Wildlife Photography</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span class="skill-name">Animal Behaviour Observation</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+            </svg>
+            <span class="skill-name">Landscape Photography</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+            <span class="skill-name">Nature &amp; Outdoor Photography</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M8 7v10h4" />
+              <path d="M15 17v-5" />
+              <circle cx="15" cy="9" r="0.5" fill="currentColor" />
+            </svg>
+            <span class="skill-name">Adobe Lightroom</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span class="skill-name">Adobe Photoshop</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+            </svg>
+            <span class="skill-name">Photo Editing &amp; Colour Grading</span>
+          </div>
+
+          <div class="skill-item">
+            <svg class="skill-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span class="skill-name">Visual Storytelling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expeditions & Field Notes Section (Charcoal) -->
+    <section id="expeditions" class="section section--charcoal expeditions-section">
+      <div class="container reveal">
+        <div class="section-head section-head--compact">
+          <h2>Field Expeditions</h2>
+          <p class="section-lead section-lead--light">Twelve seasons living beside rivers, savannas, and cloud forests to document wildlife undisturbed.</p>
+        </div>
+
+        <div class="expeditions-grid">
+          <article class="expedition-item">
+            <span class="expedition-years">2023 — Present</span>
+            <h3>Pacific Northwest Watersheds</h3>
+            <p>Documenting coastal grizzly salmon runs and temperate rainforest ecology along misty riverbanks.</p>
+          </article>
+          <article class="expedition-item">
+            <span class="expedition-years">2019 — 2023</span>
+            <h3>Okavango &amp; Rift Valley</h3>
+            <p>Longitudinal visual study of African wild dog packs, elephant matriarchs, and seasonal flamingo migrations.</p>
+          </article>
+          <article class="expedition-item">
+            <span class="expedition-years">2016 — 2019</span>
+            <h3>Arctic &amp; Boreal Coastlines</h3>
+            <p>Cold-weather field assignments following polar bears along Hudson Bay and high-latitude raptors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Deep Forest Green) -->
+    <section id="contact" class="section section--forest contact-section">
+      <div class="container contact-grid reveal">
+        <div class="contact-info">
+          <h2>Let's Connect</h2>
+          <p class="contact-lead">
+            Have a project in mind, want to collaborate, or simply share a passion for wildlife? I'd love to hear from you.
+          </p>
+
+          <div class="contact-meta">
+            <p class="contact-email-label">Direct Email</p>
+            <a href="mailto:davidallen@example.com" class="contact-email">davidallen@example.com</a>
+          </div>
+
+          <div class="social-row" aria-label="Social links">
+            <a href="https://pinterest.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Pinterest (placeholder)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.96-1.25 2.63.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+              </svg>
+              <span>Pinterest</span>
+            </a>
+
+            <a href="https://instagram.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram (placeholder)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a href="https://facebook.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook (placeholder)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about your project or inquiry..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--submit">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-name">David Allen</span>
+        <span class="footer-tagline">Capturing stories from the wild.</span>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-socials" aria-label="Footer social links">
+          <a href="https://pinterest.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (placeholder)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.63 2.39c-.23.87-.84 1.96-1.25 2.63.94.29 1.94.45 2.98.45 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+            </svg>
+          </a>
+          <a href="https://instagram.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" aria-label="Instagram (placeholder)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="https://facebook.com/davidallen-placeholder" target="_blank" rel="noopener noreferrer" aria-label="Facebook (placeholder)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 David Allen. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Lightbox for Inspecting Wildlife Photographs -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-backdrop" id="lb-backdrop"></div>
+    <div class="lb-content">
+      <button type="button" id="lb-close" class="lb-close" aria-label="Close photograph">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <img id="lb-image" src="Images/hero-david-allen.jpg" alt="Wildlife photograph preview" />
+      <div class="lb-caption">
+        <div>
+          <h3 id="lb-title"></h3>
+          <p id="lb-meta"></p>
+        </div>
+        <div class="lb-controls">
+          <button type="button" id="lb-prev" class="lb-btn" aria-label="Previous photograph">&larr;</button>
+          <button type="button" id="lb-next" class="lb-btn" aria-label="Next photograph">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
