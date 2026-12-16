@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CALCORA — Scientific &amp; Research Calculator</title>
+  <meta name="description" content="A tactile scientific research calculator with true Shunting-Yard precedence, trigonometry, logarithms, memory registers, and keyboard support." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23EFF2F5' stroke-width='1.8' stroke-dasharray='42 14'/%3E%3Cpath d='M12 12h8l-4 4 4 4h-8' fill='none' stroke='%23EFF2F5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='9' r='2.2' fill='%23C2410C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Branded Header -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="CALCORA Home">
+        <svg class="brand-svg" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#181A1D" stroke="#40454E" stroke-width="1.5" />
+          <path d="M12 11.5h11.5l-5.5 6.5 5.5 6.5H12" stroke="#F3F4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26.5" cy="9.5" r="2.5" fill="#EA580C" />
+        </svg>
+        <span class="brand-stack">
+          <span class="brand-name">CALCORA</span>
+          <span class="brand-sub">Scientific Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#why-calcora" class="nav-link">Reliability</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#calculator" class="nav-cta">Open Workbench</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#calculator" class="mobile-link">Calculator</a>
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="#how-it-works" class="mobile-link">How It Works</a>
+      <a href="#history-panel" class="mobile-link">History</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section with Subtle Drafting Grid & Floating Math Symbols Canvas -->
+    <section id="home" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas id="hero-math-canvas" class="hero-math-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Calculate Smarter. Live Simpler.</h1>
+          <p class="hero-desc">
+            A scientific research calculator built for real precision—combining trigonometry, logarithms, memory registers, parentheses, and a safe Shunting-Yard parser.
+          </p>
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn--primary">Try Calculator</a>
+            <a href="#features" class="btn btn--outline">Explore Features</a>
+          </div>
+        </div>
+
+        <!-- Tactile Scientific Instrument Preview with Live Waveform -->
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-bezel">
+            <div class="preview-top">
+              <span class="preview-live">
+                <span class="live-pulse"></span>
+                <span>Engine Ready · DEG</span>
+              </span>
+              <span class="preview-badge">PEMDAS + Trig</span>
+            </div>
+
+            <div class="preview-screen">
+              <svg class="hero-wave" viewBox="0 0 280 34" preserveAspectRatio="none">
+                <path class="wave-path wave-path--back" d="M0,17 Q35,4 70,17 T140,17 T210,17 T280,17" />
+                <path class="wave-path wave-path--front" d="M0,17 Q35,29 70,17 T140,17 T210,17 T280,17" />
+              </svg>
+              <div id="preview-expr" class="preview-expr">sin(30) + &radic;(16) &times; &pi;</div>
+              <div id="preview-res" class="preview-res">13.0663706144</div>
+            </div>
+
+            <div class="preview-keys">
+              <span>sin</span>
+              <span>ln</span>
+              <span>&radic;</span>
+              <span class="key-op">&pi;</span>
+              <span>x&sup2;</span>
+              <span class="key-eq">=</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scientific Calculator & History Section -->
+    <section id="calculator" class="section calc-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Scientific Workbench</h2>
+          <p class="section-sub">Evaluate nested expressions, trigonometric functions, logarithms, factorials, and memory registers.</p>
+        </div>
+
+        <div class="workspace-grid reveal">
+          <!-- Calculator Instrument -->
+          <div class="calculator-card" role="application" aria-label="CALCORA Scientific Calculator">
+            <div class="calc-toolbar">
+              <div class="toolbar-left">
+                <div class="mode-switch" role="group" aria-label="Calculator mode">
+                  <button type="button" class="mode-btn is-active" data-calc-mode="scientific" aria-pressed="true">Scientific</button>
+                  <button type="button" class="mode-btn" data-calc-mode="commerce" aria-pressed="false">Commerce</button>
+                </div>
+                <button type="button" id="angle-toggle" class="tool-btn tool-btn--mode" aria-pressed="false" title="Switch between Degrees and Radians">
+                  <span id="angle-label">DEG</span>
+                </button>
+                <span id="memory-indicator" class="mem-badge" hidden>M</span>
+              </div>
+
+              <div class="toolbar-right">
+                <button type="button" id="sound-toggle" class="tool-btn" aria-pressed="false" title="Toggle button click sound">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  <span id="sound-label">Sound Off</span>
+                </button>
+
+                <button type="button" id="copy-btn" class="tool-btn" aria-label="Copy current result">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Display Screen -->
+            <div class="calc-display-box" aria-live="polite">
+              <div id="calc-expression" class="calc-expression">0</div>
+              <div id="calc-result" class="calc-result">0</div>
+            </div>
+
+            <!-- Scientific Memory & Function Bank -->
+            <div class="sci-keypad" id="sci-keypad" aria-label="Scientific Functions">
+              <button type="button" class="key key--sci" data-action="mem-clear" title="Memory Clear">MC</button>
+              <button type="button" class="key key--sci" data-action="mem-recall" title="Memory Recall">MR</button>
+              <button type="button" class="key key--sci" data-action="mem-add" title="Add to Memory">M+</button>
+              <button type="button" class="key key--sci" data-action="mem-sub" title="Subtract from Memory">M&minus;</button>
+              <button type="button" class="key key--sci" data-action="ans" title="Insert Last Answer">Ans</button>
+
+              <button type="button" class="key key--sci" data-action="func" data-value="sin(">sin</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="cos(">cos</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="tan(">tan</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="log(">log</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="ln(">ln</button>
+
+              <button type="button" class="key key--sci" data-action="func" data-value="asin(">sin⁻¹</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="acos(">cos⁻¹</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="atan(">tan⁻¹</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="sqrt(">&radic;x</button>
+              <button type="button" class="key key--sci" data-action="operator" data-value="^" data-key="^">xʸ</button>
+
+              <button type="button" class="key key--sci" data-action="square">x&sup2;</button>
+              <button type="button" class="key key--sci" data-action="reciprocal">1/x</button>
+              <button type="button" class="key key--sci" data-action="factorial">n!</button>
+              <button type="button" class="key key--sci" data-action="paren" data-value="(" data-key="(">(</button>
+              <button type="button" class="key key--sci" data-action="paren" data-value=")" data-key=")">)</button>
+
+              <button type="button" class="key key--sci" data-action="const" data-value="pi">&pi;</button>
+              <button type="button" class="key key--sci" data-action="const" data-value="e">e</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="exp(">eˣ</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="tenpow(">10ˣ</button>
+              <button type="button" class="key key--sci" data-action="func" data-value="abs(">|x|</button>
+            </div>
+
+            <!-- Standard 5x4 CSS Grid Keypad -->
+            <div class="calc-keypad" id="calc-keypad">
+              <button type="button" class="key key--control" data-action="clear" data-key="Escape" aria-label="All Clear">AC</button>
+              <button type="button" class="key key--control" data-action="delete" data-key="Backspace" aria-label="Backspace">&#9003;</button>
+              <button type="button" class="key key--control" data-action="percent" data-key="%" aria-label="Percentage">%</button>
+              <button type="button" class="key key--operator" data-action="operator" data-value="/" data-key="/" aria-label="Divide">&divide;</button>
+
+              <button type="button" class="key" data-action="number" data-value="7" data-key="7">7</button>
+              <button type="button" class="key" data-action="number" data-value="8" data-key="8">8</button>
+              <button type="button" class="key" data-action="number" data-value="9" data-key="9">9</button>
+              <button type="button" class="key key--operator" data-action="operator" data-value="*" data-key="*" aria-label="Multiply">&times;</button>
+
+              <button type="button" class="key" data-action="number" data-value="4" data-key="4">4</button>
+              <button type="button" class="key" data-action="number" data-value="5" data-key="5">5</button>
+              <button type="button" class="key" data-action="number" data-value="6" data-key="6">6</button>
+              <button type="button" class="key key--operator" data-action="operator" data-value="-" data-key="-" aria-label="Subtract">&minus;</button>
+
+              <button type="button" class="key" data-action="number" data-value="1" data-key="1">1</button>
+              <button type="button" class="key" data-action="number" data-value="2" data-key="2">2</button>
+              <button type="button" class="key" data-action="number" data-value="3" data-key="3">3</button>
+              <button type="button" class="key key--operator" data-action="operator" data-value="+" data-key="+" aria-label="Add">+</button>
+
+              <button type="button" class="key key--control" data-action="sign" aria-label="Toggle positive or negative sign">+/&minus;</button>
+              <button type="button" class="key" data-action="number" data-value="0" data-key="0">0</button>
+              <button type="button" class="key" data-action="decimal" data-key="." aria-label="Decimal point">.</button>
+              <button type="button" class="key key--equals" data-action="equals" data-key="Enter" aria-label="Equals">=</button>
+            </div>
+          </div>
+
+          <!-- Calculation History & Keyboard Legend -->
+          <aside id="history-panel" class="history-panel" aria-label="Calculation History">
+            <div class="history-head">
+              <h3>Calculation History</h3>
+              <button type="button" id="clear-history-btn" class="text-btn">Clear History</button>
+            </div>
+            <ul id="history-list" class="history-list" aria-live="polite">
+              <li class="history-empty">Completed calculations appear here. Click any entry to reuse it.</li>
+            </ul>
+
+            <div class="shortcuts-box">
+              <h4>Quick Research Formulas</h4>
+              <div class="formula-chips">
+                <button type="button" class="formula-chip" data-formula="sin(30)+sqrt(16)*pi">sin(30) + &radic;16 &times; &pi;</button>
+                <button type="button" class="formula-chip" data-formula="(1+sqrt(5))/2">Golden Ratio &phi;</button>
+                <button type="button" class="formula-chip" data-formula="sqrt(3^2+4^2)">&radic;(3&sup2; + 4&sup2;)</button>
+                <button type="button" class="formula-chip" data-formula="exp(pi)">e^&pi;</button>
+              </div>
+            </div>
+
+            <div class="shortcuts-box">
+              <h4>Keyboard Shortcuts</h4>
+              <dl class="shortcut-grid">
+                <div><dt>0–9, . ( )</dt><dd>Digits &amp; Grouping</dd></div>
+                <div><dt>+ - * / ^</dt><dd>Arithmetic &amp; Power</dd></div>
+                <div><dt>Enter / =</dt><dd>Evaluate Expression</dd></div>
+                <div><dt>Backspace / Esc</dt><dd>Delete / All Clear</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Built for Scientific Reliability</h2>
+          <p class="section-sub">Six focused capabilities designed around mathematical rigor, keyboard ergonomics, and calm usability.</p>
+        </div>
+
+        <div class="features-grid reveal">
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <h3>Fast Calculations</h3>
+            </div>
+            <p>Zero-latency expression parsing with instant feedback across nested parentheses and chained operators.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <h3>Mathematical Accuracy</h3>
+            </div>
+            <p>Custom Shunting-Yard parser enforces PEMDAS, right-associative exponents, and clean trig rounding.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h8M7 16h10" />
+              </svg>
+              <h3>Keyboard Support</h3>
+            </div>
+            <p>Full physical keyboard mapping including parentheses and exponents with live button highlights.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <h3>Calculation History</h3>
+            </div>
+            <p>Recent expressions, memory registers, and last-answer recall (Ans) persist across sessions.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              <h3>Responsive Experience</h3>
+            </div>
+            <p>Touch-friendly scientific and numeric keypads adapt smoothly across desktop, tablet, and mobile.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-head">
+              <svg class="feature-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+              </svg>
+              <h3>Beautiful Interface</h3>
+            </div>
+            <p>Restrained dark instrument styling engineered for long-session visual comfort and focus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section steps-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>How It Works</h2>
+          <p class="section-sub">Three straightforward steps from scientific expression to verified result.</p>
+        </div>
+
+        <ol class="steps-list reveal">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3>Enter your numbers</h3>
+            <p>Tap digits, constants (&pi;, e), or parentheses—or type directly on your keyboard.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3>Choose your mathematical operation</h3>
+            <p>Combine arithmetic, powers, roots, logarithms, or DEG/RAD trigonometry in any order.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3>Get your result instantly</h3>
+            <p>Evaluate with strict precedence, store to memory (M+), copy, or recall from history.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Why CALCORA Section -->
+    <section id="why-calcora" class="section why-section">
+      <div class="container why-grid reveal">
+        <div class="why-lead">
+          <h2>Why CALCORA?</h2>
+          <p>
+            Research work demands predictable domain checks and true mathematical precedence. CALCORA tokenizes and parses every expression with a dedicated Shunting-Yard engine—catching domain errors gracefully without crashing.
+          </p>
+        </div>
+        <ul class="why-points">
+          <li><strong>Zero <code>eval()</code>:</strong> Custom tokenizer, implicit multiplication, and RPN evaluator.</li>
+          <li><strong>Research Functions:</strong> DEG/RAD trig, inverse trig, log/ln, factorials, powers, and memory.</li>
+          <li><strong>Offline First:</strong> Runs 100% locally in your browser with zero external APIs.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Attractive Branded Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="CALCORA Home">
+          <svg class="brand-svg" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#181A1D" stroke="#40454E" stroke-width="1.5" />
+            <path d="M12 11.5h11.5l-5.5 6.5 5.5 6.5H12" stroke="#F3F4F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="26.5" cy="9.5" r="2.5" fill="#EA580C" />
+          </svg>
+          <span class="brand-stack">
+            <span class="brand-name">CALCORA</span>
+            <span class="brand-sub">Scientific Lab</span>
+          </span>
+        </a>
+        <p class="footer-tagline">Engineered for quiet precision, true mathematical precedence, and effortless daily research.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Workspace</h4>
+        <a href="#home">Home</a>
+        <a href="#calculator">Workbench</a>
+        <a href="#history-panel">History</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Architecture</h4>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why-calcora">Reliability</a>
+      </div>
+
+      <div class="footer-specs">
+        <h4>Engine Specs</h4>
+        <span>Shunting-Yard Parser</span>
+        <span>DEG / RAD Trigonometry</span>
+        <span>Memory &amp; History Store</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> CALCORA. All rights reserved.</p>
+      <a href="#home" class="back-to-top">
+        <span>Back to top</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
