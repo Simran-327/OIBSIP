@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempora — Precision Temperature Converter</title>
+  <meta name="description" content="Convert temperatures instantly between Celsius, Fahrenheit, and Kelvin with exact thermodynamic formulas and live validation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141514'/%3E%3Cpath d='M16 7v12' stroke='%23F5F4F0' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='21' r='3.5' fill='%23D9480F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Tempora Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Tempora</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#converter" class="nav-link">Converter</a>
+        <a href="#features" class="nav-link">Capabilities</a>
+        <a href="#how-it-works" class="nav-link">Method</a>
+        <a href="#reference" class="nav-link">Reference</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode" aria-pressed="false" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#converter" class="mobile-link">Converter</a>
+      <a href="#features" class="mobile-link">Capabilities</a>
+      <a href="#how-it-works" class="mobile-link">Method</a>
+      <a href="#reference" class="mobile-link">Reference</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Temperature Conversion, Made Effortless.</h1>
+          <p class="hero-desc">
+            A precision instrument for converting between Celsius, Fahrenheit, and Kelvin—with unrounded thermodynamic math, instant validation, and offline reliability.
+          </p>
+          <div class="hero-cta">
+            <a href="#converter" class="btn btn--primary">Start Converting</a>
+            <a href="#reference" class="btn btn--outline">Temperature Guide</a>
+          </div>
+        </div>
+
+        <!-- Tactile Instrument Readout Preview -->
+        <div class="hero-instrument" aria-hidden="true">
+          <div class="instrument-head">
+            <span>Thermal Scale Monitor</span>
+            <span class="instrument-status">Live Sync</span>
+          </div>
+
+          <div class="instrument-gauge">
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="hero-mercury"></div>
+            </div>
+            <div class="gauge-ticks">
+              <span>100°C</span>
+              <span>37°C</span>
+              <span>0°C</span>
+              <span>-273.15°C</span>
+            </div>
+          </div>
+
+          <div class="instrument-readouts">
+            <div class="readout-cell">
+              <span class="readout-label">Celsius</span>
+              <strong id="hero-c">25 °C</strong>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">Fahrenheit</span>
+              <strong id="hero-f">77 °F</strong>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-label">Kelvin</span>
+              <strong id="hero-k">298.15 K</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Converter Workbench -->
+    <section id="converter" class="section converter-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Temperature Workbench</h2>
+          <p class="section-sub">Type any value to convert across all three scales simultaneously.</p>
+        </div>
+
+        <div class="workbench reveal">
+          <!-- Left: Input & Controls -->
+          <div class="workbench-input">
+            <form id="converter-form" novalidate>
+              <div class="field-block">
+                <div class="field-head">
+                  <label for="temp-input" class="field-label">Enter Temperature</label>
+                  <button type="button" id="clear-btn" class="text-btn">Reset</button>
+                </div>
+
+                <div class="input-wrap" id="input-wrap">
+                  <input
+                    id="temp-input"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="e.g. 25"
+                    aria-describedby="validation-msg"
+                  />
+                  <span class="input-unit-badge" id="input-unit-badge">°C</span>
+                </div>
+
+                <div id="validation-msg" class="validation-msg" role="alert" aria-live="polite" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <span id="validation-text"></span>
+                </div>
+              </div>
+
+              <div class="units-row">
+                <div class="select-group">
+                  <label for="from-unit" class="field-label">From Unit</label>
+                  <select id="from-unit" class="unit-select">
+                    <option value="C" selected>Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                  </select>
+                </div>
+
+                <button type="button" id="swap-btn" class="swap-btn" aria-label="Swap input and target units" title="Swap units">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9" />
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                    <polyline points="7 23 3 19 7 15" />
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                  </svg>
+                </button>
+
+                <div class="select-group">
+                  <label for="to-unit" class="field-label">Target Unit</label>
+                  <select id="to-unit" class="unit-select">
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F" selected>Fahrenheit (°F)</option>
+                    <option value="K">Kelvin (K)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <button type="submit" id="convert-btn" class="btn btn--primary btn--convert">
+                  Convert Temperature
+                </button>
+                <label class="toggle-all">
+                  <input type="checkbox" id="show-all-toggle" checked />
+                  <span>Show all units</span>
+                </label>
+              </div>
+            </form>
+
+            <!-- Quick Presets -->
+            <div class="presets-block">
+              <span class="field-label">Quick Presets</span>
+              <div class="presets-row">
+                <button type="button" class="preset-chip" data-temp="0" data-unit="C">0°C Freezing</button>
+                <button type="button" class="preset-chip" data-temp="25" data-unit="C">25°C Room</button>
+                <button type="button" class="preset-chip" data-temp="37" data-unit="C">37°C Body</button>
+                <button type="button" class="preset-chip" data-temp="100" data-unit="C">100°C Boiling</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Result Scales + History + Fact -->
+          <div class="workbench-output">
+            <div class="results-grid" id="results-grid">
+              <article class="result-card" data-unit="C">
+                <div class="result-top">
+                  <span class="result-unit-name">Celsius</span>
+                  <span class="result-symbol">°C</span>
+                </div>
+                <div class="result-value" id="res-c">25</div>
+                <div class="result-bottom">
+                  <span class="result-formula" id="formula-c">Input reference</span>
+                  <button type="button" class="copy-btn" data-copy="C" aria-label="Copy Celsius result">Copy</button>
+                </div>
+              </article>
+
+              <article class="result-card is-target" data-unit="F">
+                <div class="result-top">
+                  <span class="result-unit-name">Fahrenheit</span>
+                  <span class="result-symbol">°F</span>
+                </div>
+                <div class="result-value" id="res-f">77</div>
+                <div class="result-bottom">
+                  <span class="result-formula" id="formula-f">(25 × 9/5) + 32</span>
+                  <button type="button" class="copy-btn" data-copy="F" aria-label="Copy Fahrenheit result">Copy</button>
+                </div>
+              </article>
+
+              <article class="result-card" data-unit="K">
+                <div class="result-top">
+                  <span class="result-unit-name">Kelvin</span>
+                  <span class="result-symbol">K</span>
+                </div>
+                <div class="result-value" id="res-k">298.15</div>
+                <div class="result-bottom">
+                  <span class="result-formula" id="formula-k">25 + 273.15</span>
+                  <button type="button" class="copy-btn" data-copy="K" aria-label="Copy Kelvin result">Copy</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="extras-row">
+              <div class="extra-panel">
+                <div class="extra-head">
+                  <h3>Recent Conversions</h3>
+                  <button type="button" id="clear-history-btn" class="text-btn">Clear</button>
+                </div>
+                <ul id="history-list" class="history-list" aria-live="polite">
+                  <li class="history-empty">Your saved conversions will appear here.</li>
+                </ul>
+              </div>
+
+              <div class="extra-panel">
+                <div class="extra-head">
+                  <h3>Thermal Note</h3>
+                  <button type="button" id="next-fact-btn" class="text-btn">Next &rarr;</button>
+                </div>
+                <p id="fact-text" class="fact-text">
+                  -40°C and -40°F are the exact same temperature—the only point where the Celsius and Fahrenheit scales intersect.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Specification List (No Repetitive Icon Cards) -->
+    <section id="features" class="section capabilities-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Capabilities</h2>
+          <p class="section-sub">Designed as a quiet, dependable utility without visual noise.</p>
+        </div>
+
+        <div class="spec-grid reveal">
+          <div class="spec-item">
+            <h3>Instant Conversion</h3>
+            <p>Values recalculate on every keystroke and unit change with zero round-trip delay.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Three Temperature Units</h3>
+            <p>View Celsius (°C), Fahrenheit (°F), and Kelvin (K) side by side or focus on one target scale.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Exact Intermediate Math</h3>
+            <p>Unrounded floating-point calculations rounded cleanly only for display up to 4 decimals.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Absolute Zero Guard</h3>
+            <p>Inline validation blocks impossible values below -273.15°C, -459.67°F, or 0 K.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Local Conversion History</h3>
+            <p>Recent conversions persist in your browser so you can reload any calculation in one click.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Responsive &amp; Offline-Ready</h3>
+            <p>Adapts cleanly from desktop monitors to narrow phones and works without an internet connection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (Architectural 3-Step Rule) -->
+    <section id="how-it-works" class="section method-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>How It Works</h2>
+          <p class="section-sub">Three direct steps from raw reading to verified scale values.</p>
+        </div>
+
+        <ol class="method-list reveal">
+          <li class="method-step">
+            <span class="method-num">01</span>
+            <h3>Enter your temperature value</h3>
+            <p>Type any positive, negative, or decimal number—or select a preset benchmark.</p>
+          </li>
+          <li class="method-step">
+            <span class="method-num">02</span>
+            <h3>Choose input and output units</h3>
+            <p>Select Celsius, Fahrenheit, or Kelvin, or swap scales instantly with the swap control.</p>
+          </li>
+          <li class="method-step">
+            <span class="method-num">03</span>
+            <h3>Convert and copy results</h3>
+            <p>Read all three scales together and copy any formatted value to your clipboard.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Temperature Reference Table -->
+    <section id="reference" class="section reference-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Temperature Reference</h2>
+          <p class="section-sub">Select any benchmark row to load it directly into the workbench.</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Celsius (°C)</th>
+                <th>Fahrenheit (°F)</th>
+                <th>Kelvin (K)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ref-row" tabindex="0" data-temp="0" data-unit="C">
+                <td>Water Freezing Point</td>
+                <td>0 °C</td>
+                <td>32 °F</td>
+                <td>273.15 K</td>
+              </tr>
+              <tr class="ref-row" tabindex="0" data-temp="25" data-unit="C">
+                <td>Normal Room Temperature</td>
+                <td>25 °C</td>
+                <td>77 °F</td>
+                <td>298.15 K</td>
+              </tr>
+              <tr class="ref-row" tabindex="0" data-temp="37" data-unit="C">
+                <td>Human Body Temperature</td>
+                <td>37 °C</td>
+                <td>98.6 °F</td>
+                <td>310.15 K</td>
+              </tr>
+              <tr class="ref-row" tabindex="0" data-temp="100" data-unit="C">
+                <td>Water Boiling Point</td>
+                <td>100 °C</td>
+                <td>212 °F</td>
+                <td>373.15 K</td>
+              </tr>
+              <tr class="ref-row" tabindex="0" data-temp="-273.15" data-unit="C">
+                <td>Absolute Zero</td>
+                <td>-273.15 °C</td>
+                <td>-459.67 °F</td>
+                <td>0 K</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">Tempora</span>
+        <p>Precision thermal conversion between Celsius, Fahrenheit, and Kelvin.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Sections</h4>
+        <a href="#home">Home</a>
+        <a href="#converter">Converter</a>
+        <a href="#features">Capabilities</a>
+        <a href="#how-it-works">Method</a>
+        <a href="#reference">Reference</a>
+      </div>
+
+      <div class="footer-info">
+        <h4>Formulas</h4>
+        <p>°F = (°C &times; 9/5) + 32</p>
+        <p>K = °C + 273.15</p>
+        <p>0 K = -273.15 °C / -459.67 °F</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> Tempora.</p>
+      <a href="#home" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
